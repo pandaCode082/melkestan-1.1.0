@@ -1,70 +1,130 @@
-# Getting Started with Create React App
+# PropertySearch --- مِلَکستان
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+کامپوننت جستجو و فیلتر آگهی‌های ملکی برای پروژه **مِلَکستان** که با React
+ساخته شده است. این کامپوننت به‌صورت مستقل طراحی شده و می‌تواند در صفحه
+اصلی یا هر بخش دیگری از برنامه استفاده شود.
 
-## Available Scripts
+## امکانات
 
-In the project directory, you can run:
+-   جستجوی متنی در آگهی‌ها
+-   فیلتر نوع معامله: خرید، فروش، اجاره و رهن کامل
+-   فیلتر محدوده قیمت
+-   انتخاب موقعیت مکانی و شهر
+-   فیلتر تعداد اتاق
+-   فیلتر متراژ
+-   نمایش آگهی‌های ویژه
+-   پشتیبانی از چیدمان راست‌به‌چپ (RTL)
+-   طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
+-   ارسال مقادیر فیلترها از طریق تابع `onSearch`
 
-### `npm start`
+## پیش‌نیازها
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+-   Node.js و npm
+-   یک پروژه React
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+این کامپوننت از آیکون‌های SVG داخلی استفاده می‌کند و برای آیکون‌ها به
+کتابخانه جداگانه‌ای نیاز ندارد.
 
-### `npm test`
+## ساختار فایل‌ها
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+فایل‌ها را در مسیر دلخواه پروژه قرار دهید؛ برای نمونه:
 
-### `npm run build`
+``` text
+src/
+└── components/
+    ├── PropertySearch.jsx
+    └── PropertySearch.css
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## نصب و راه‌اندازی
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1.  فایل‌های `PropertySearch.jsx` و `PropertySearch.css` را در پوشه
+    کامپوننت‌ها قرار دهید.
+2.  مطمئن شوید فایل CSS در ابتدای فایل JSX وارد شده است:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+``` jsx
+import "./PropertySearch.css";
+```
 
-### `npm run eject`
+3.  کامپوننت را در صفحه موردنظر وارد کنید:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+``` jsx
+import PropertySearch from "./components/PropertySearch";
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+function Home() {
+  const handleSearch = (filters) => {
+    console.log("Search Filters:", filters);
+    // در این قسمت می‌توانید فیلترها را به API ارسال کنید.
+  };
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+  return (
+    <main dir="rtl">
+      <PropertySearch onSearch={handleSearch} />
+    </main>
+  );
+}
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+export default Home;
+```
 
-## Learn More
+> مسیر import را متناسب با محل واقعی فایل‌ها در پروژه خودتان تنظیم کنید.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## پراپ‌ها (Props)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+  -----------------------------------------------------------------------
+  نام                     نوع                     توضیحات
+  ----------------------- ----------------------- -----------------------
+  `onSearch`              `Function`              هنگام ثبت جستجو، شیء
+                                                  فیلترهای انتخاب‌شده را
+                                                  دریافت می‌کند.
 
-### Code Splitting
+  -----------------------------------------------------------------------
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+نمونه داده‌ای که به `onSearch` ارسال می‌شود:
 
-### Analyzing the Bundle Size
+``` js
+{
+  keyword: "",
+  type: "همه موارد",
+  price: "همه بازه‌ها",
+  location: "همه شهرها",
+  rooms: "همه اتاق‌ها",
+  area: "همه متراژها",
+  special: false
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## نکات مهم
 
-### Making a Progressive Web App
+-   در نسخه فعلی، فیلترها در سمت رابط کاربری نگهداری می‌شوند.
+-   اتصال به API و جستجوی واقعی در پایگاه داده پیاده‌سازی نشده است.
+-   دکمه «موقعیت روی نقشه» در این نسخه صرفاً نمایشی است و هنوز به نقشه
+    متصل نیست.
+-   گزینه‌های شهر، قیمت، متراژ و تعداد اتاق نمونه هستند و می‌توان آن‌ها را
+    مطابق داده‌های واقعی پروژه تغییر داد.
+-   مقادیر فیلترها در حال حاضر به‌صورت متن فارسی ارسال می‌شوند؛ پیش از
+    اتصال به بک‌اند، بهتر است قرارداد داده‌ها با API هماهنگ شود.
+-   برای نمایش صحیح چیدمان، جهت صفحه یا والد کامپوننت را روی `rtl` قرار
+    دهید.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## رنگ‌بندی مِلَکستان
 
-### Advanced Configuration
+  کاربرد        کد رنگ
+  ------------- -----------
+  سبز اصلی      `#064B36`
+  سبز تیره      `#033B2B`
+  طلایی         `#C99A35`
+  پس‌زمینه کرم   `#F4EBDD`
+  سفید          `#FFFFFF`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## وضعیت توسعه
 
-### Deployment
+**نسخه:** اولیه رابط کاربری
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+**وضعیت:** کامپوننت رابط کاربری و مدیریت اولیه فیلترها آماده است؛ اتصال
+به بک‌اند، نقشه و جستجوی واقعی در مراحل بعدی توسعه انجام می‌شود.
 
-### `npm run build` fails to minify
+## مجوز
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+مجوز استفاده و انتشار این کد باید مطابق مجوزی باشد که برای مخزن اصلی
+مِلَکستان تعیین می‌کنید.
